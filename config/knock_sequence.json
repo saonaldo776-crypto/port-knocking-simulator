@@ -1,0 +1,39 @@
+{
+  "server": {
+    "bind_host": "127.0.0.1",
+    "timeout_seconds": 10.0,
+    "max_failed_attempts": 5,
+    "block_duration_seconds": 60,
+    "socket_timeout": 0.5
+  },
+  "client": {
+    "default_target": "127.0.0.1",
+    "default_sequence": "admin_access",
+    "delay_seconds": 0.3,
+    "socket_timeout": 1.5,
+    "udp_payload": "KNOCK"
+  },
+  "sequences": [
+    {
+      "name": "admin_access",
+      "knocks": [
+        {"port": 7001, "protocol": "TCP"},
+        {"port": 8002, "protocol": "UDP"},
+        {"port": 9003, "protocol": "TCP"}
+      ]
+    },
+    {
+      "name": "ssh_access",
+      "knocks": [
+        {"port": 7101, "protocol": "UDP"},
+        {"port": 7102, "protocol": "TCP"},
+        {"port": 7103, "protocol": "UDP"},
+        {"port": 7104, "protocol": "TCP"}
+      ]
+    }
+  ],
+  "action": {
+    "type": "log",
+    "message": "ACCESS_GRANTED for {ip} via sequence '{sequence}'"
+  }
+}

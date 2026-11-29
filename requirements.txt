@@ -1,0 +1,2 @@
+# PortKnockSim relies strictly on the Python 3.9+ Standard Library.
+# No external third-party packages are required.
